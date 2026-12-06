@@ -2,13 +2,13 @@
 
 Для desktop-приложения «Рецептус»
 
-Версия 0.4
+Версия 0.5
 
 Подготовила: Усевич Кристина Дмитриевна
 
 БГУИР, группа 450502
 
-23.11.2026
+06.12.2026
 
 ## Оглавление
 
@@ -26,6 +26,7 @@
 | Усевич К.Д. | 06.11.2026 | Первый раунд с заказчиком: стандартные компоненты Swing и готовая библиотека JSON вместо собственных, стартовый набор 15 рецептов, свои рецепты выше поиска (журнал CH-01…CH-11 в `docs/plans/priorities.md`) | 0.2 |
 | Усевич К.Д. | 06.11.2026 | Второй раунд с заказчиком: добавлен VIEW-009 для REQ-FUNC-012; свои категории перенесены в версию продукта 0.2; в команду добавлен junior (CH-12…CH-15) | 0.3 |
 | Усевич К.Д. | 23.11.2026 | Lab5: UML-модель динамического поведения — use case, activity, state, sequence; VIEW-010…VIEW-013; ADR-0003 | 0.4 |
+| Усевич К.Д. | 06.12.2026 | Lab6: UML-модель статической структуры — диаграммы классов, компонентов и развёртывания; VIEW-014…VIEW-016; ADR-0004; уточнены VIEW-002, VIEW-003, VIEW-008 (имена классов UI, интерфейс `StorageService`, класс `RecipeCatalog`) | 0.5 |
 
 ---
 
@@ -62,6 +63,8 @@
 | IEEE 1016 | IEEE | — | стандарт кафедры | Справочная |
 | ADR-0001 | Усевич К.Д. | 06.11.2026 | `docs/decisions/0001-local-files-without-db.md` | Нормативная |
 | ADR-0002 | Усевич К.Д. | 06.11.2026 | `docs/decisions/0002-swing-layered-architecture.md` | Нормативная |
+| ADR-0003 | Усевич К.Д. | 23.11.2026 | `docs/decisions/0003-uml-dynamic-behavior.md` | Нормативная |
+| ADR-0004 | Усевич К.Д. | 06.12.2026 | `docs/decisions/0004-uml-static-structure.md` | Нормативная |
 | Диаграммы экранов | Усевич К.Д. | 25.10.2026 | `приложения/*.png`, `*.sysml` | Справочная |
 
 ### 1.5 Обзор документа {#15-document-overview}
@@ -91,11 +94,11 @@
 
 #### 2.2.2 Композиция {#222-composition}
 
-Три слоя: UI (Swing), Domain (учёт и подбор), Persistence (файлы JSON/CSV в каталоге пользователя).
+Три слоя: UI (Swing), Domain (учёт и подбор), Persistence (файлы JSON/CSV в каталоге пользователя). Компонентный состав и интерфейсы между слоями показаны на диаграмме компонентов (VIEW-015).
 
 #### 2.2.3 Логическое представление {#223-logical}
 
-Сущности: `Product`, `Category`, `Recipe`, `Ingredient`, сервисы `FridgeService`, `RecipeMatcher`, `StorageService`.
+Сущности: `Product`, `Category`, `Recipe`, `Ingredient`, перечисление `Unit`; сервисы `FridgeService`, `RecipeCatalog`, `RecipeMatcher`; интерфейс хранения `StorageService`. Полная статическая модель — диаграмма классов (VIEW-014).
 
 #### 2.2.7 Информация {#227-information}
 
@@ -115,7 +118,7 @@
 
 #### 2.2.14 Развёртывание {#2214-deployment}
 
-Один узел: ПК пользователя с JRE 17+, jar/Maven-сборка.
+Один узел: ПК пользователя с JRE 17+, jar/Maven-сборка. Узлы, среды выполнения и артефакты показаны на диаграмме развёртывания (VIEW-016).
 
 ---
 
@@ -139,10 +142,11 @@
 * **Title**: Слои приложения
 * **Viewpoint**: Composition
 * **Representation**:
-  * `ui` — `HomeFrame`, `ProductFormDialog`, таблицы и кнопки Swing;
-  * `domain` — модели и сервисы учёта/подбора;
-  * `persistence` — чтение/запись файлов продуктов, категорий, рецептов.
-* **More Information**: ADR-0002; SRS разделы 3.1–3.2.
+  * `ui` — `MainWindow`, `ProductForm`, таблицы и кнопки Swing (имена совпадают с диаграммами lab5 и lab6);
+  * `domain` — модели и сервисы учёта/подбора, интерфейс `StorageService`;
+  * `persistence` — `JsonStorageService`: чтение/запись файлов продуктов, категорий, рецептов.
+  Зависимости направлены `ui → domain ← persistence`: интерфейс `StorageService` объявлен в `domain`, реализация лежит в `persistence`.
+* **More Information**: ADR-0002; ADR-0004; SRS разделы 3.1–3.2; компонентный вид — VIEW-015.
 
 ### VIEW-003 — Логическая модель
 
@@ -150,13 +154,15 @@
 * **Title**: Основные типы
 * **Viewpoint**: Logical
 * **Representation**:
-  * `Product` — name, categoryId, expiryDate, optional weight+unit;
+  * `Product` — name, category, expiryDate, optional weight+unit;
   * `Category` — id, name (пользовательские);
   * `Recipe` — name, list of Ingredient (name, amount?, unit?);
-  * `FridgeService` — CRUD продуктов, сводка, срочные (≤ 3 дней);
-  * `RecipeMatcher` — фильтр и ранжирование рецептов;
-  * `StorageService` — load/save.
-* **More Information**: REQ-FUNC-001…011.
+  * `Unit` — перечисление единиц: шт, г, кг, мл, л;
+  * `FridgeService` — CRUD продуктов, сводка, срочные (≤ 3 дней), проверка ввода (`ValidationResult`);
+  * `RecipeCatalog` — каталог рецептов: стартовый набор и свои рецепты (REQ-FUNC-011);
+  * `RecipeMatcher` — фильтр и ранжирование рецептов, результат — `RecipeMatch` (рецепт, недостающие ингредиенты, число срочных продуктов);
+  * `StorageService` — интерфейс load/save; реализация `JsonStorageService`.
+* **More Information**: REQ-FUNC-001…012. Диаграмма классов — VIEW-014 (`приложения/uml/class.png`).
 
 ### VIEW-004 — Модель данных в файлах
 
@@ -223,6 +229,33 @@
 * **Representation**: Диаграмма `приложения/uml/sequence.pdf` (копия в `приложения/pdf/Диаграмма последовательности.pdf`). Участники: Домашний пользователь, `«swing» :MainWindow`, `«swing» :ProductForm`, `:FridgeService`, `:StorageService`. Общая часть: открыть форму → ввод → `addProduct(...)`. Рамка `alt`: `[поля верны]` — `save` / `ok` / успех / обновление экрана; `[поля неверны]` — ошибка / показать ошибку поля.
 * **More Information**: VIEW-006, ADR-0002, ADR-0003.
 
+### VIEW-014 — Диаграмма классов
+
+* **ID**: VIEW-014-class
+* **Title**: Статическая структура классов «Рецептус» 0.1
+* **Viewpoint**: Logical
+* **Created**: 06.12.2026
+* **Representation**: Диаграмма `приложения/uml/class.png` (PDF: `приложения/pdf/Диаграмма классов.pdf`). Классы размещены по слоям ADR-0002: слева интерфейс и хранение (`ProductForm`, `JsonStorageService`), в центре сервисы предметной логики (`FridgeService`, `RecipeMatcher`, `RecipeCatalog`) и интерфейс `StorageService`, справа результаты и сущности (`RecipeMatch`, `ValidationResult`, `Product`, `Recipe`, `Ingredient`, `Category`, перечисление `Unit`). Главное окно `MainWindow` содержит только операции показа экранов и на диаграмме классов не отображается. Связи: направленные ассоциации (`ProductForm → FridgeService`, `FridgeService → StorageService`, `RecipeMatch → Recipe`, `Product → Unit`, `Product → Category`, `Ingredient → Unit`); агрегация `FridgeService ◇— Product`, `RecipeCatalog ◇— Recipe`, `RecipeMatch ◇— Ingredient`; композиция `Recipe ◆— Ingredient`; зависимости (пунктир) `RecipeMatcher ⇢ RecipeMatch`, `RecipeMatcher ⇢ Product`, `FridgeService ⇢ ValidationResult`; реализация `JsonStorageService ⇢▷ StorageService`; `RecipeCatalog` использует `StorageService` для сохранения своих рецептов. Атрибуты и операции подписаны с типами и видимостью (`-` / `+`); необязательные вес и единица помечены `[0..1]`. Стереотипы и кратности связей (`«create»`, `«use»`, `0..*`, `1..*`) объяснены в ADR-0004.
+* **More Information**: REQ-FUNC-001…012, REQ-MAINT-001, REQ-REUSE-001; ADR-0002, ADR-0004; глоссарий `docs/glossary.md`. Операции прослеживаются к прецедентам: UC-01 `getProducts`, UC-02 `addProduct`, UC-03 `updateProduct`, UC-04 `deleteProduct`, UC-05 `nearestExpiry`/`getUrgent`, UC-06 `match`, UC-07 `addCustom`, UC-08 `search`, UC-09 `ValidationResult`, UC-10 `almostMatch`. Класс формы рецепта (по образцу `ProductForm`) добавляется в спринте 5 вместе с REQ-FUNC-011.
+
+### VIEW-015 — Диаграмма компонентов
+
+* **ID**: VIEW-015-component
+* **Title**: Компоненты и интерфейсы «Рецептус» 0.1
+* **Viewpoint**: Composition
+* **Created**: 06.12.2026
+* **Representation**: Диаграмма `приложения/uml/component.png` (PDF: `приложения/pdf/Диаграмма компонентов.pdf`). Система «Рецептус» состоит из компонентов: интерфейс пользователя (`MainWindow`, `ProductForm`), предметная логика (`FridgeService`, `RecipeMatcher`, `RecipeCatalog`), `Persistence` (`JsonStorageService`) и журнал сбоев записи (`ErrorLog`); внешние компоненты — `JRE 17+` (`javax.swing`) и JSON-библиотека. Связи показаны шариком и розеткой (на рисунке без подписей); в модели это интерфейсы: предметная логика предоставляет `IFridgeService` и `IRecipeMatcher` (требует интерфейс пользователя); `Persistence` предоставляет `StorageService` (требует предметная логика); журнал предоставляет `ILog` (требует `Persistence`); JSON-библиотека предоставляет `JsonApi` (требует `Persistence`); JRE предоставляет Swing API (требует интерфейс пользователя). Узел «file system» содержит артефакты `products.json`, `categories.json`, `recipes.json`, `app.log`; `Persistence` обращается к файлам данных зависимостью.
+* **More Information**: REQ-INT-003, REQ-OBS-001, REQ-MAINT-001, REQ-REUSE-001, REQ-INST-001; ADR-0002, ADR-0004. Компонент `Domain` не зависит от `ui` и от формата файлов, поэтому подбор рецептов проверяется без окон (REQ-POC-001).
+
+### VIEW-016 — Диаграмма развёртывания
+
+* **ID**: VIEW-016-deployment
+* **Title**: Узлы и артефакты «Рецептус» 0.1
+* **Viewpoint**: Deployment
+* **Created**: 06.12.2026
+* **Representation**: Диаграмма `приложения/uml/deployment.png` (PDF: `приложения/pdf/Диаграмма развёртывания.pdf`). Узел `«device» ПК пользователя` (`User's PC`, Windows 10/11 x64, ОЗУ 8 ГБ) содержит среду выполнения `«execution environment» JRE 17+` с артефактом `receptus.jar` (классы `ui`, `domain`, `persistence`, встроенная JSON-библиотека, стартовый набор рецептов) и файловую систему с каталогом `%USERPROFILE%\.receptus\` (`products.json`, `categories.json`, `recipes.json`, `app.log`). К ПК подключены устройства `Монитор` и `Клавиатура и мышь`. Узел `«device» Рабочее место разработчика` (`Developer's workplace`) со средой `Maven 3 + JDK 17+` создаёт `receptus.jar` и передаёт его на ПК копированием (`«deploy»`). Сетевых узлов, сервера и СУБД нет.
+* **More Information**: SRS 3.5, REQ-INT-004, REQ-SEC-001, REQ-SEC-002, REQ-DIST-001, REQ-PORT-001, REQ-BUILD-001; ADR-0001, ADR-0004. Расширяет VIEW-008.
+
 ### VIEW-007 — Алгоритм подбора рецептов
 
 * **ID**: VIEW-007-recipe-match
@@ -253,8 +286,8 @@
 * **ID**: VIEW-008-deployment
 * **Title**: Узел выполнения
 * **Viewpoint**: Deployment
-* **Representation**: Один ПК Windows + JRE 17. Сборка Maven. Установка — запуск jar/скрипта без сервера.
-* **More Information**: SRS 3.5; ADR-0002.
+* **Representation**: Один ПК Windows + JRE 17. Сборка Maven. Установка — запуск jar/скрипта без сервера. Диаграмма — VIEW-016.
+* **More Information**: SRS 3.5; ADR-0002; ADR-0004.
 
 ---
 
@@ -267,12 +300,14 @@
 | ADR-0001 | Локальные файлы без СУБД | `docs/decisions/0001-local-files-without-db.md` |
 | ADR-0002 | Java + Swing, слоистая архитектура | `docs/decisions/0002-swing-layered-architecture.md` |
 | ADR-0003 | UML-модель динамического поведения | `docs/decisions/0003-uml-dynamic-behavior.md` |
+| ADR-0004 | UML-модель статической структуры | `docs/decisions/0004-uml-static-structure.md` |
 
 Краткие записи:
 
 * **001-local-files**: выбран вариант файлов в каталоге пользователя, потому что SRS запрещает СУБД и сеть для 0.1.
 * **002-swing-layers**: выбран Swing и три слоя UI/Domain/Persistence, потому что стек темы — Java desktop, команда учебная, нужна сопровождаемость без оверинжиниринга.
 * **003-uml-dynamic**: для lab5 выбраны use case на 0.1+0.2 и детализация сценария «Добавить продукт» (activity/sequence) плюс state продукта; связи диаграмм и слоёв описаны в ADR-0003 (23.11.2026).
+* **004-uml-static**: для lab6 выбраны диаграммы классов, компонентов и развёртывания поверх трёх слоёв ADR-0002; зависимости `ui → domain ← persistence` обеспечены интерфейсом `StorageService` в `domain`; механизмы построения и виды связей описаны в ADR-0004 (06.12.2026).
 
 ---
 
@@ -295,6 +330,9 @@
 | VIEW-011 | REQ-FUNC-002, REQ-FUNC-008, REQ-FUNC-007 |
 | VIEW-012 | REQ-FUNC-002, REQ-FUNC-004, REQ-FUNC-005 |
 | VIEW-013 | REQ-FUNC-002, REQ-FUNC-008, REQ-FUNC-007 |
+| VIEW-014 | REQ-FUNC-001…012, REQ-MAINT-001, REQ-REUSE-001 |
+| VIEW-015 | REQ-INT-003, REQ-OBS-001, REQ-MAINT-001, REQ-INST-001 |
+| VIEW-016 | REQ-INT-004, REQ-SEC-001, REQ-SEC-002, REQ-DIST-001, REQ-PORT-001, REQ-BUILD-001 |
 
 ### B. Приоритеты и план
 
