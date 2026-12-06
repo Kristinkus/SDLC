@@ -31,9 +31,9 @@
 
 Продукт: desktop-приложение **«Рецептус»**. Дата моделей UML: **06.12.2026**.
 
-- Диаграмма классов: [приложения/uml/class.png](приложения/uml/class.png)
-- Диаграмма компонентов: [приложения/uml/component.png](приложения/uml/component.png)
-- Диаграмма развёртывания: [приложения/uml/deployment.png](приложения/uml/deployment.png)
+- Диаграмма классов: [приложения/uml/class.pdf](приложения/uml/class.pdf)
+- Диаграмма компонентов: [приложения/uml/component.pdf](приложения/uml/component.pdf)
+- Диаграмма развёртывания: [приложения/uml/deployment.pdf](приложения/uml/deployment.pdf)
 - SDD (VIEW-014…VIEW-016): [sdd/sdd.md](sdd/sdd.md)
 - ADR-0004 (UML статическая структура, механизмы построения и связи): [docs/decisions/0004-uml-static-structure.md](docs/decisions/0004-uml-static-structure.md)
 
