@@ -25,7 +25,7 @@
 | [sdd/](sdd/) | Описание дизайна (SDD), в т.ч. VIEW-010…VIEW-016 по UML |
 | [docs/](docs/) | Глоссарий, доп. спецификации, описания прецедентов, ADR, планы |
 | [приложения/](приложения/) | Диаграммы экранов и UML PNG |
-| [adr/](adr/) | Шаблоны ADR (рабочие записи — в `docs/decisions/`) |
+| [adr/](adr/) | ADR и шаблоны |
 
 ## Лабораторная работа №6
 
@@ -35,7 +35,7 @@
 - Диаграмма компонентов: [приложения/uml/component.pdf](приложения/uml/component.pdf)
 - Диаграмма развёртывания: [приложения/uml/deployment.pdf](приложения/uml/deployment.pdf)
 - SDD (VIEW-014…VIEW-016): [sdd/sdd.md](sdd/sdd.md)
-- ADR-0004 (UML статическая структура, механизмы построения и связи): [docs/decisions/0004-uml-static-structure.md](docs/decisions/0004-uml-static-structure.md)
+- ADR-0004 (UML статическая структура, механизмы построения и связи): [adr/0004-uml-static-structure.md](adr/0004-uml-static-structure.md)
 
 ## Лабораторная работа №5
 
@@ -47,10 +47,10 @@
 - Доп. спецификации: [docs/supplementary-specifications.md](docs/supplementary-specifications.md)
 - Описания прецедентов: [docs/use-case-descriptions.md](docs/use-case-descriptions.md)
 - SDD: [sdd/sdd.md](sdd/sdd.md)
-- ADR-0003 (UML динамическое поведение): [docs/decisions/0003-uml-dynamic-behavior.md](docs/decisions/0003-uml-dynamic-behavior.md)
+- ADR-0003 (UML динамическое поведение): [adr/0003-uml-dynamic-behavior.md](adr/0003-uml-dynamic-behavior.md)
 
 ## Лабораторная работа №4
 
 - SDD: [sdd/sdd.md](sdd/sdd.md)
-- ADR: [docs/decisions/](docs/decisions/)
+- ADR: [adr/](adr/)
 - Планы и тексты переписки: [docs/plans/](docs/plans/)

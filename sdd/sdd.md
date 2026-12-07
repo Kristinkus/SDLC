@@ -36,7 +36,7 @@
 
 Настоящий SDD описывает, **как** будет устроена desktop-версия «Рецептус» 0.1: слои, модули, хранение данных и ключевые алгоритмы. Документ опирается на согласованный SRS (`srs/srs.md`) и адресован разработчику, архитектору и заказчику при согласовании плана работ.
 
-Связанные документы: SRS 0.1, ADR в `docs/decisions/`, план итераций в `docs/plans/`.
+Связанные документы: SRS 0.1, ADR в `adr/`, план итераций в `docs/plans/`.
 
 ### 1.2 Область применения {#12-subject-scope}
 
@@ -61,10 +61,10 @@
 | SRS «Рецептус» | Усевич К.Д. | 0.1 / 25.10.2026 | `srs/srs.md` | Нормативная |
 | Шаблон SDD | Кафедра ЭВМ, БГУИР | шаблон курса | `sdd/sdd-template.md` | Нормативная для структуры |
 | IEEE 1016 | IEEE | — | стандарт кафедры | Справочная |
-| ADR-0001 | Усевич К.Д. | 06.11.2026 | `docs/decisions/0001-local-files-without-db.md` | Нормативная |
-| ADR-0002 | Усевич К.Д. | 06.11.2026 | `docs/decisions/0002-swing-layered-architecture.md` | Нормативная |
-| ADR-0003 | Усевич К.Д. | 23.11.2026 | `docs/decisions/0003-uml-dynamic-behavior.md` | Нормативная |
-| ADR-0004 | Усевич К.Д. | 06.12.2026 | `docs/decisions/0004-uml-static-structure.md` | Нормативная |
+| ADR-0001 | Усевич К.Д. | 06.11.2026 | `adr/0001-local-files-without-db.md` | Нормативная |
+| ADR-0002 | Усевич К.Д. | 06.11.2026 | `adr/0002-swing-layered-architecture.md` | Нормативная |
+| ADR-0003 | Усевич К.Д. | 23.11.2026 | `adr/0003-uml-dynamic-behavior.md` | Нормативная |
+| ADR-0004 | Усевич К.Д. | 06.12.2026 | `adr/0004-uml-static-structure.md` | Нормативная |
 | Диаграммы экранов | Усевич К.Д. | 25.10.2026 | `приложения/*.png`, `*.sysml` | Справочная |
 
 ### 1.5 Обзор документа {#15-document-overview}
@@ -297,10 +297,10 @@
 
 | ID | Title | Файл |
 |----|-------|------|
-| ADR-0001 | Локальные файлы без СУБД | `docs/decisions/0001-local-files-without-db.md` |
-| ADR-0002 | Java + Swing, слоистая архитектура | `docs/decisions/0002-swing-layered-architecture.md` |
-| ADR-0003 | UML-модель динамического поведения | `docs/decisions/0003-uml-dynamic-behavior.md` |
-| ADR-0004 | UML-модель статической структуры | `docs/decisions/0004-uml-static-structure.md` |
+| ADR-0001 | Локальные файлы без СУБД | `adr/0001-local-files-without-db.md` |
+| ADR-0002 | Java + Swing, слоистая архитектура | `adr/0002-swing-layered-architecture.md` |
+| ADR-0003 | UML-модель динамического поведения | `adr/0003-uml-dynamic-behavior.md` |
+| ADR-0004 | UML-модель статической структуры | `adr/0004-uml-static-structure.md` |
 
 Краткие записи:
 
